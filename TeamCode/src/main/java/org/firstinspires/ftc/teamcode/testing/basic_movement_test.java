@@ -1,18 +1,10 @@
 package org.firstinspires.ftc.teamcode.testing;
 
-import com.qualcomm.hardware.limelightvision.LLResult;
-import com.qualcomm.hardware.limelightvision.LLResultTypes;
-import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
-
-import org.firstinspires.ftc.teamcode.teleops.apriltag_data;
-
-import java.util.Comparator;
-import java.util.List;
 
 @TeleOp(name = "basic movement test", group = "testing")
 public class basic_movement_test extends LinearOpMode
@@ -54,7 +46,6 @@ public class basic_movement_test extends LinearOpMode
                 motor_lf.setDirection(DcMotorSimple.Direction.REVERSE);
                 motor_lb.setDirection(DcMotorSimple.Direction.REVERSE);
 
-                telemetry.addData("waiting for limelight...", "");
                 telemetry.clearAll();
         }
 
@@ -77,7 +68,7 @@ public class basic_movement_test extends LinearOpMode
                 final double rotate_speed = 0.8;
 
                 double x = joystick_strafe_x;
-                double y = -joystick_strafe_y;
+                double y = joystick_strafe_y;
 
                 // Translation (polar trig)
                 double speed = Math.min(1.0, Math.hypot(x, y));
